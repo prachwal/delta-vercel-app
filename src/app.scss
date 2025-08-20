@@ -1,0 +1,204 @@
+// Import global tokens
+@use './styles/tokens' as *;
+
+// Root styles using CSS custom properties from tokens
+:root {
+    font-family: $font-family-sans;
+    line-height: $line-height-normal;
+    font-weight: $font-weight-normal;
+
+    color-scheme: light dark;
+    color: var(--color-text);
+    background-color: var(--color-bg);
+
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+// Base styles
+body {
+    margin: 0;
+    display: flex;
+    place-items: center;
+    min-width: 320px;
+    min-height: 100vh;
+}
+
+h1 {
+    font-size: $font-size-4xl;
+    line-height: $line-height-tight;
+    margin: 0;
+}
+
+// Layout components
+.app-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: $spacing-12;
+}
+
+.logo-container {
+    display: flex;
+    gap: $spacing-10;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.info-section {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-4;
+    max-width: $container-xl;
+    text-align: center;
+}
+
+.card {
+    padding: $spacing-8;
+}
+
+// Logo styles
+.logo-link {
+    display: block;
+    transition: transform $transition-base;
+
+    &:hover {
+        transform: translateY(-2px);
+    }
+}
+
+.logo {
+    height: 6em;
+    padding: $spacing-6;
+    will-change: filter;
+    transition: filter $transition-base;
+    border-radius: $border-radius-lg;
+
+    &:hover {
+        filter: drop-shadow(0 0 2em var(--color-primary-glow));
+    }
+}
+
+.svelte-logo:hover {
+    filter: drop-shadow(0 0 2em var(--color-secondary-glow));
+}
+
+// Typography
+.app-title {
+    font-size: 3rem;
+    font-weight: $font-weight-bold;
+    margin: 0;
+    background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.info-text {
+    font-size: $font-size-lg;
+    line-height: $line-height-relaxed;
+    margin: 0;
+}
+
+.read-the-docs {
+    color: var(--color-text-muted);
+    font-size: $font-size-sm;
+    margin: 0;
+}
+
+#app {
+    max-width: $container-xl;
+    margin: 0 auto;
+    padding: $spacing-8;
+    text-align: center;
+}
+
+// Links
+a {
+    font-weight: $font-weight-medium;
+    color: $color-primary;
+    text-decoration: inherit;
+    transition: color $transition-base;
+
+    &:hover {
+        color: $color-primary-hover;
+    }
+}
+
+// Buttons
+button {
+    border-radius: $border-radius-md;
+    border: 1px solid transparent;
+    padding: $spacing-3 $spacing-5;
+    font-size: $font-size-base;
+    font-weight: $font-weight-medium;
+    font-family: inherit;
+    background-color: var(--color-bg-secondary);
+    color: var(--color-text);
+    cursor: pointer;
+    transition: all $transition-base;
+
+    &:hover {
+        border-color: $color-primary;
+    }
+
+    &:focus,
+    &:focus-visible {
+        outline: 2px solid $color-primary;
+        outline-offset: 2px;
+    }
+}
+
+// Responsive design
+@include respond-to($breakpoint-md) {
+    #app {
+        padding: $spacing-6;
+    }
+
+    .card {
+        padding: $spacing-6;
+    }
+
+    .logo-container {
+        gap: $spacing-8;
+    }
+
+    .logo {
+        height: 5em;
+        padding: $spacing-4;
+    }
+
+    .app-title {
+        font-size: 2.5rem;
+    }
+}
+
+@include respond-to($breakpoint-sm) {
+    #app {
+        padding: $spacing-4;
+    }
+
+    .app-container {
+        gap: $spacing-8;
+    }
+
+    .logo-container {
+        gap: $spacing-4;
+    }
+
+    .logo {
+        height: 4em;
+        padding: $spacing-3;
+    }
+
+    .app-title {
+        font-size: 2rem;
+    }
+
+    .info-section {
+        gap: $spacing-3;
+    }
+}
